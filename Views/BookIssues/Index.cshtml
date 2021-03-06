@@ -1,0 +1,66 @@
+﻿@model IEnumerable<LIBRARY.Models.BookIssue>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Issue List</h2>
+
+<p>
+    <a asp-action="Create">Issue books</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            @*<label for=""*@
+            <th>
+                @Html.DisplayNameFor(model => model.IssueId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Officer.OfficerName)
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.Book.BookName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IssueDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ReturnDate)
+            </th>
+
+
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IssueId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Officer.OfficerName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Book.BookName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IssueDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ReturnDate)
+            </td>
+
+
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IssueId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IssueId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IssueId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,56 @@
+﻿@model IEnumerable<LIBRARY.Models.DamageInfo>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Damage List</h2>
+
+<p>
+    <a asp-action="Create">New Damage</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Book)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DamageQuantity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DamageDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Remarks)
+            </th>
+
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Book.BookName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DamageQuantity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DamageDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Remarks)
+            </td>
+
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.DamageId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.DamageId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.DamageId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

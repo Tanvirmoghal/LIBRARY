@@ -1,0 +1,60 @@
+﻿@model IEnumerable<LIBRARY.Models.OfficerInfo>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Officer List</h2>
+
+<p>
+    <a asp-action="Create">Add New Officer</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.OfficerName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OfficerNid)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PhoneNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Designation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Section)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.OfficerName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OfficerNid)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PhoneNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Designation.DesignationName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Section.SectionName)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.OfficerId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.OfficerId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.OfficerId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

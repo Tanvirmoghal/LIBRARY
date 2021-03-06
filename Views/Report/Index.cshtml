@@ -1,0 +1,41 @@
+﻿
+@{
+    ViewData["Title"] = "Report Page";
+}
+
+
+<table>
+    <thead>
+        <tr>
+            <th colspan="2">
+                <div class="text-navy; text-bold">
+                    <div class="container">
+
+                        <h4>Reports of Library Management System </h4>
+
+                    </div>
+                </div>
+            </th>
+        </tr>
+       
+    </thead>
+</table>
+<div class="tm-container mx-auto">
+    <section class="tm-section pt-2 pb-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 tm-circle-img-container">
+                    <a type="button"  href="../Report/PrintBookList" class="btn btn-outline-secondary">Book List</a> <br/> <br />
+                    <a type="button" href="../Report/BookPurchaseList" class="btn btn-outline-success">Purchase Report</a><br /> <br />
+                    <a type="button" href="../Report/BookReceiveList" class="btn btn-outline-danger">Received Report</a><br /> <br />
+                    @*<a type="button" class="btn btn-outline-warning">Warning</a>*@
+                </div>
+                <div class="col-xl-6 col-lg-6 tm-flex-center-v tm-text-container tm-section-left">
+                    <a type="button" href="../Report/OfficerList" class="btn btn-outline-info">Officer List</a> <br /> <br />
+                    <a type="button" href="../Report/BookIssueList" class="btn btn-outline-success">Issue Report</a> <br /> <br />
+                    <a type="button" href="../Report/DamageList" class="btn btn-outline-dark">Damage Report</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
